@@ -1,0 +1,4 @@
+REQUEST: POST /api/games/1/attacks
+STATUS: 201
+BODY:
+{"id":1,"boardSize":10,"status":"IN_PROGRESS","createdAt":"2026-12-11T15:39:10.450346","ships":[{"id":2,"shipName":"Guardia","length":2,"startX":7,"startY":7,"isHorizontal":true,"sunk":false}],"attacks":[{"id":1,"x":7,"y":7,"hit":true,"createdAt":"2026-12-11T15:39:10.630856","targetBoardId":2},{"id":2,"x":1,"y":2,"hit":true,"createdAt":"2026-12-11T15:39:10.657565586","targetBoardId":1}],"creatorBoardId":1,"turnBoardId":1,"winnerBoardId":null,"ownBoardId":2}

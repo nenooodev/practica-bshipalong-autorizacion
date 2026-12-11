@@ -1,0 +1,4 @@
+REQUEST: GET /api/games/1
+STATUS: 200
+BODY:
+{"id":1,"boardSize":10,"status":"IN_PROGRESS","createdAt":"2026-12-11T15:39:10.450346","ships":[{"id":1,"shipName":"Patrulla-Editada","length":2,"startX":1,"startY":2,"isHorizontal":false,"sunk":false}],"attacks":[{"id":1,"x":7,"y":7,"hit":true,"createdAt":"2026-12-11T15:39:10.630856","targetBoardId":2}],"creatorBoardId":1,"turnBoardId":2,"winnerBoardId":null,"ownBoardId":1}

@@ -1,0 +1,4 @@
+REQUEST: PUT /api/games/1/ships/1
+STATUS: 409
+BODY:
+{"error":"CONFLICT","message":"Confirmed fleet cannot be changed","timestamp":"2026-12-11T14:39:10.623793856Z"}

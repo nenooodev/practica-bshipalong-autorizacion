@@ -1,0 +1,4 @@
+REQUEST: GET /api/games
+STATUS: 200
+BODY:
+{"content":[{"id":1,"boardSize":10,"status":"WON","createdAt":"2026-12-11T15:39:10.450346","ships":[],"attacks":[],"creatorBoardId":1,"turnBoardId":null,"winnerBoardId":1,"ownBoardId":null}],"page":0,"size":20,"totalElements":1,"totalPages":1,"first":true,"last":true}
