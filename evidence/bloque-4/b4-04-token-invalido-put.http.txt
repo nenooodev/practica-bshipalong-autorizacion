@@ -1,0 +1,4 @@
+REQUEST: PUT /api/games/999/ships/1
+STATUS: 401
+BODY:
+

@@ -1,0 +1,4 @@
+REQUEST: GET /api/users
+STATUS: 401
+BODY:
+
