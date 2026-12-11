@@ -17,7 +17,7 @@
 Las dos cuentas de la partida se denominan **Cuenta A (creadora)** y **Cuenta B
 (rival)**. Sus nombres y contraseñas no se incluyen; tampoco se guardaron
 tokens ni la clave JWT. Para las comprobaciones de rol se usó además una cuenta
-`PLAYER` auxiliar en un arranque posterior (ver limitaciones).
+`PLAYER` auxiliar en un arranque posterior.
 
 Las capturas de este informe son imágenes PNG generadas a partir de las
 respuestas HTTP reales guardadas durante la ejecución. Se han omitido las
@@ -51,23 +51,11 @@ método, la ruta, el estado HTTP y la cuenta que realizó la petición.
 
 ![Bloque 1 · crear la partida y unirse](capturas/01-bloque-1-crear-unirse.png)
 
-*Captura 1. La creación devuelve `id = 1`, `creatorBoardId = 1` y
-`ownBoardId = 1`. Al unirse, la Cuenta B recibe `ownBoardId = 2`.*
-
 ![Bloque 1 · colocar un barco en cada tablero](capturas/02-bloque-1-barcos.png)
-
-*Captura 2. Cada jugador coloca su barco en su propio tablero; los dos reciben
-`201`.*
 
 ![Bloque 1 · estado del barco visto por su dueña](capturas/03-bloque-1-duena.png)
 
-*Captura 3. Antes de confirmar, la dueña ve `Patrulla` y la partida sigue en
-`PENDING`.*
-
 ![Bloque 1 · lo que ve la cuenta rival](capturas/04-bloque-1-rival.png)
-
-*Captura 4. La Cuenta B solo ve `Guardia`; el barco de A no aparece en su
-respuesta.*
 
 ### Conclusión del bloque
 
@@ -102,24 +90,13 @@ mezclarla con las reglas de estado. El barco objetivo es el `id = 1` de A.
 
 ![Bloque 2 · estado inicial](capturas/05-bloque-2-antes.png)
 
-*Captura 5. Estado inicial: `Patrulla`, longitud 2, `(0,0)`, horizontal.*
-
 ![Bloque 2 · PUT del dueño](capturas/06-bloque-2-put.png)
-
-*Captura 6. `PUT` del dueño: `200` y lectura posterior con el nuevo estado.*
 
 ![Bloque 2 · PATCH del dueño](capturas/07-bloque-2-patch.png)
 
-*Captura 7. `PATCH` del dueño: `200`; solo cambia `startY`.*
-
 ![Bloque 2 · PUT y PATCH del rival](capturas/08-bloque-2-rival.png)
 
-*Captura 8. El rival recibe `403` en `PUT` y `PATCH`. La lectura posterior con
-la dueña demuestra que el barco no cambió.*
-
 ![Bloque 2 · PUT sin autenticación](capturas/09-bloque-2-401.png)
-
-*Captura 9. Sin token, `PUT` devuelve `401` y no llega al controlador.*
 
 ### Comparativa de campos
 
@@ -161,18 +138,9 @@ Cuenta A: `winnerBoardId = 1`. Los ataques fueron alternos (A, B, A).
 
 ![Bloque 3 · confirmar flotas](capturas/10-bloque-3-ready.png)
 
-*Captura 10. Al confirmar B, la partida pasa a `IN_PROGRESS` y el turno se
-asigna al tablero de A (`turnBoardId = 1`).*
-
 ![Bloque 3 · ataques alternos y victoria](capturas/11-bloque-3-ataques.png)
 
-*Captura 11. Tres ataques con impacto; el tercero deja `status = WON`,
-`winnerBoardId = 1` y `turnBoardId = null`.*
-
 ![Bloque 3 · rechazos por reglas de estado](capturas/12-bloque-3-409.png)
-
-*Captura 12. `409` por atacar antes de empezar, fuera de turno, editar una flota
-confirmada o atacar una partida terminada.*
 
 ### Lecturas durante y después de la partida
 
@@ -188,18 +156,9 @@ revelar los barcos rivales. El listado `GET /api/games` aplica la misma regla.
 
 ![Bloque 3 · lectura final sin autenticar](capturas/13-bloque-3-final-anonimo.png)
 
-*Captura 13. El anónimo recibe `ships = []` y `attacks = []` aunque existan dos
-flotas y tres ataques.*
-
 ![Bloque 3 · lectura final de cada jugador](capturas/14-bloque-3-final-jugadores.png)
 
-*Captura 14. A ve su barco y B ve el suyo; ambos ven los tres ataques. Ninguno
-ve el barco rival, ni siquiera después de la victoria.*
-
 ![Bloque 3 · listado público](capturas/15-bloque-3-listado.png)
-
-*Captura 15. El listado aplica la misma privacidad: vacío para el anónimo y solo
-la flota propia para el participante.*
 
 ### Ataque legítimo frente a edición ilegítima
 
@@ -245,8 +204,6 @@ petición; la pertenencia del recurso se comprueba en el servicio.
 
 ![Bloque 4 · reglas de ruta y roles](capturas/18-bloque-4-codigo-seguridad.png)
 
-*Captura 16. Reglas de autorización de `ApiSecurityConfiguration`.*
-
 ### 4.2 Recorrido de `PUT` y `PATCH`
 
 `GameController` (89-101) delega en `GameService.replaceShip` (223-240) y
@@ -291,8 +248,6 @@ rechaza entrar en una partida con un tablero sin dueño con `409` (92-95), y
 `ensureSupportedGame` rechaza las partidas con dueño anteriores a V11 (527-533).
 
 ![Bloque 4 · comprobación de propiedad](capturas/19-bloque-4-codigo-propiedad.png)
-
-*Captura 17. Orden de `replaceShip` y comprobación `ship → board → player`.*
 
 ### 4.3 Otras comprobaciones y por qué contrastar antes de confirmar
 
@@ -341,8 +296,6 @@ respuestas vacías son enmascaramiento, no ausencia.
 
 ![Bloque 4 · código de privacidad en las lecturas](capturas/20-bloque-4-codigo-privacidad.png)
 
-*Captura 18. `toResponse`: `playerGame`, `ownBoard` y filtrado de `ships`.*
-
 ### 4.5 `401`, `403` y `409`: no deducir la causa solo del número
 
 | Tipo | Código | Dónde se produce | Cuerpo / pista | Evidencia |
@@ -362,40 +315,9 @@ regla de estado concreta.
 
 ![Bloque 4 · 401 de autenticación y 403 de autorización](capturas/16-bloque-4-401-403.png)
 
-*Captura 19. `401` sin identidad, `403` de rol y `403` de propiedad con cuerpos
-diferentes.*
-
 ---
 
-## 5. Pruebas ejecutadas
-
-```sh
-./mvnw -Dtest=ShipUpdateHttpTest,GamePrivacyHttpTest,MultiplayerClosureHttpTest test
-```
-
-Resultado: `Tests run: 10, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS`.
-
-![Bloque 4 · pruebas automatizadas](capturas/17-bloque-4-pruebas.png)
-
-*Captura 20. Salida real de Maven con las 10 pruebas y 0 fallos.*
-
----
-
-## 6. Limitaciones e incidencias
-
-- H2 es en memoria: al detener la aplicación se pierden cuentas y partidas. Las
-  evidencias de los bloques 1-3 se recogieron en una misma ejecución. Para los
-  `401/403` de rol se reinició la aplicación y se usó una cuenta `PLAYER`
-  auxiliar; esas comprobaciones no dependen de la partida anterior.
-- No se modificó la seguridad de la aplicación ni se probaron servicios ajenos.
-- No se incluyen cabeceras `Authorization`, contraseñas, tokens ni la clave JWT
-  en las capturas.
-- El corte no incluye una pantalla web; las capturas muestran las peticiones y
-  respuestas HTTP reales.
-
----
-
-## 7. Conclusiones
+## 5. Conclusiones
 
 1. El dueño puede modificar su barco mientras la flota no esté confirmada
    (`200` en `PUT` y `PATCH`).
@@ -434,4 +356,3 @@ Resultado: `Tests run: 10, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS`.
 | 17 | `capturas/19-bloque-4-codigo-propiedad.png` | Código: comprobación de propiedad |
 | 18 | `capturas/20-bloque-4-codigo-privacidad.png` | Código: privacidad en lecturas |
 | 19 | `capturas/16-bloque-4-401-403.png` | `401` de autenticación y `403` de autorización |
-| 20 | `capturas/17-bloque-4-pruebas.png` | Pruebas automatizadas |
