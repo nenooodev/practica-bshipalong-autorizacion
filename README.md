@@ -9,7 +9,7 @@ sobre la API [`IES-Rafael-Alberti/bshipAlong`](https://github.com/IES-Rafael-Alb
 | Hash verificado | `cf09a6ff793e7bd305c7beef15ae0656dd22eff1` |
 | JDK | 25 |
 | Base de datos | H2 en memoria |
-| Ejecución | Local, dos cuentas de prueba |
+| Ejecución | Local, cuentas de prueba propias |
 
 ## Informe
 
@@ -17,6 +17,9 @@ El informe completo está en **[`informe.md`](informe.md)**. Incluye el hash
 comprobado, los pasos, la tabla de controles, los estados HTTP, las evidencias
 del antes y después, la secuencia de turnos y victoria, las respuestas al
 análisis y las referencias a archivos y métodos.
+
+Pull request: <https://github.com/nenooodev/practica-bshipalong-autorizacion/pull/1>
+(rama `practica/evidencias` → `main`).
 
 Documentos por bloque:
 

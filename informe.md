@@ -14,9 +14,11 @@
 | Arranque | `APP_SECURITY_JWT_SECRET="$(openssl rand -base64 32)" ./mvnw spring-boot:run` |
 | API local | `http://localhost:8080` |
 
-Las dos cuentas de prueba se denominan **Cuenta A (creadora)** y **Cuenta B
-(rival)**. Sus nombres y contraseñas no se incluyen en el informe; tampoco se
-guardaron tokens ni la clave JWT en el repositorio. La evidencia del entorno y
+Las dos cuentas de la partida se denominan **Cuenta A (creadora)** y **Cuenta B
+(rival)**. Para las comprobaciones de rol se usó además una cuenta `PLAYER`
+auxiliar en un arranque posterior (ver limitaciones). Los nombres y contraseñas
+no se incluyen en el informe; tampoco se guardaron tokens ni la clave JWT en el
+repositorio. La evidencia del entorno y
 del hash está en
 [`evidence/bloque-1/entorno-y-hash.txt`](evidence/bloque-1/entorno-y-hash.txt).
 
