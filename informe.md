@@ -317,7 +317,7 @@ regla de estado concreta.
 
 ---
 
-## 5. Conclusiones
+## Conclusiones
 
 1. El dueño puede modificar su barco mientras la flota no esté confirmada
    (`200` en `PUT` y `PATCH`).
