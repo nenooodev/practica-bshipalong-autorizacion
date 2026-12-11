@@ -1,9 +1,0 @@
-Secuencia de turnos y estado
-b3-01-ready-a: status=200 {"status":"PENDING","turnBoardId":null,"winnerBoardId":null,"ownBoardId":1}
-b3-03-ready-b: status=200 {"status":"IN_PROGRESS","turnBoardId":1,"winnerBoardId":null,"ownBoardId":2}
-b3-06-turno-1-a-attack: status=201 {"status":"IN_PROGRESS","turnBoardId":2,"winnerBoardId":null,"ownBoardId":1}
-b3-11-turno-2-b-attack: status=201 {"status":"IN_PROGRESS","turnBoardId":1,"winnerBoardId":null,"ownBoardId":2}
-b3-12-turno-3-a-attack-victoria: status=201 {"status":"WON","turnBoardId":null,"winnerBoardId":1,"ownBoardId":1}
-boardA=1 boardB=2
-Ataques registrados (detalle B final):
-[{"id":1,"x":7,"y":7,"hit":true,"createdAt":"2026-12-11T15:39:10.630856","targetBoardId":2},{"id":2,"x":1,"y":2,"hit":true,"createdAt":"2026-12-11T15:39:10.657566","targetBoardId":1},{"id":3,"x":8,"y":7,"hit":true,"createdAt":"2026-12-11T15:39:10.665547","targetBoardId":2}]

@@ -1,4 +1,0 @@
-REQUEST: POST /api/games/1/ships
-STATUS: 201
-BODY:
-{"id":1,"boardSize":10,"status":"PENDING","createdAt":"2026-12-11T15:39:10.450346","ships":[{"id":2,"shipName":"Guardia","length":2,"startX":7,"startY":7,"isHorizontal":true,"sunk":false}],"attacks":[],"creatorBoardId":1,"turnBoardId":null,"winnerBoardId":null,"ownBoardId":2}

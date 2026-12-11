@@ -1,4 +1,0 @@
-REQUEST: PUT /api/games/1/ships/1
-STATUS: 403
-BODY:
-{"error":"FORBIDDEN","message":"Only the board owner can edit this ship","timestamp":"2026-12-11T14:39:10.561536881Z"}

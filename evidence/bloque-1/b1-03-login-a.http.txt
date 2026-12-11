@@ -1,8 +1,0 @@
-REQUEST: POST /auth/login
-STATUS: 200
-BODY (token oculto):
-{
-  "tokenType": "Bearer",
-  "accessToken": "<oculto>"
-}
-

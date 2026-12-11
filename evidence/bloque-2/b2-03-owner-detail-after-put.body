@@ -1,1 +1,0 @@
-{"id":1,"boardSize":10,"status":"PENDING","createdAt":"2026-12-11T15:39:10.450346","ships":[{"id":1,"shipName":"Patrulla-Editada","length":2,"startX":1,"startY":1,"isHorizontal":false,"sunk":false}],"attacks":[],"creatorBoardId":1,"turnBoardId":null,"winnerBoardId":null,"ownBoardId":1}

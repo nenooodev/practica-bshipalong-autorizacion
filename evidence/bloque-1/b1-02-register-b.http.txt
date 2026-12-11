@@ -1,4 +1,0 @@
-REQUEST: POST /auth/register
-STATUS: 201
-BODY (credenciales ocultas):
-{"username":"Cuenta B (rival)","password":"<oculto>"}

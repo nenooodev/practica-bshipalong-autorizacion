@@ -1,4 +1,0 @@
-REQUEST: DELETE /api/games/999
-STATUS: 403
-BODY:
-{"timestamp":"2026-12-11T14:43:34.417Z","status":403,"error":"Forbidden","path":"/api/games/999"}
