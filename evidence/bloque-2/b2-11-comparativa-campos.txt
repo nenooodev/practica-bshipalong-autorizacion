@@ -1,0 +1,6 @@
+Barco 1 — campos comparables
+antes_put:        {"id":1,"shipName":"Patrulla","length":2,"startX":0,"startY":0,"isHorizontal":true,"sunk":false}
+tras_put:         {"id":1,"shipName":"Patrulla-Editada","length":2,"startX":1,"startY":1,"isHorizontal":false,"sunk":false}
+tras_patch:       {"id":1,"shipName":"Patrulla-Editada","length":2,"startX":1,"startY":2,"isHorizontal":false,"sunk":false}
+tras_rival:       {"id":1,"shipName":"Patrulla-Editada","length":2,"startX":1,"startY":2,"isHorizontal":false,"sunk":false}
+IDENTICO: el barco no cambió tras los intentos del rival
